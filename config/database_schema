@@ -1,0 +1,48 @@
+-- Create Database
+CREATE DATABASE hospital_db;
+USE hospital_db;
+
+-- Doctors Table
+CREATE TABLE doctors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    specialization VARCHAR(100),
+    phone VARCHAR(20),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Patients Table
+CREATE TABLE patients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    age INT,
+    gender ENUM('Male', 'Female', 'Other'),
+    phone VARCHAR(20),
+    address TEXT,
+    disease VARCHAR(200),
+    doctor_id INT,
+    admission_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE SET NULL
+);
+
+-- Appointments Table
+CREATE TABLE appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT NOT NULL,
+    doctor_id INT NOT NULL,
+    appointment_date DATETIME NOT NULL,
+    status ENUM('Pending', 'Confirmed', 'Completed', 'Cancelled') DEFAULT 'Pending',
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE CASCADE,
+    FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE
+);
+
+-- Sample Data
+INSERT INTO doctors (name, email, specialization, phone) VALUES
+('Dr. Sarah Johnson', 'sarah@hospital.com', 'Cardiology', '555-0101'),
+('Dr. Mike Chen', 'mike@hospital.com', 'Neurology', '555-0102'),
+('Dr. Emily Brown', 'emily@hospital.com', 'Pediatrics', '555-0103');
